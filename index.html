@@ -1,663 +1,517 @@
-import React, { useState } from 'react';
-import { 
-  Code, 
-  Smartphone, 
-  Image as ImageIcon, 
-  Video, 
-  Send, 
-  Check, 
-  ArrowUpRight, 
-  Menu, 
-  X,
-  Zap,
-  Shield,
-  Clock,
-  Layers,
-  Layout,
-  Laptop
-} from 'lucide-react';
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Webcraft | Serviços Digitais</title>
+    <!-- Tailwind CSS para o design moderno -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons para os ícones -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-black text-neutral-200 font-sans antialiased relative overflow-x-hidden selection:bg-white selection:text-black">
 
-export default function App() {
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  
-  // Estado do simulador de preço com os novos valores arredondados
-  const [selectedServices, setSelectedServices] = useState({
-    landingPage: false,
-    cardapio: false,
-    imagens: false,
-    videos: false,
-  });
-  
-  const [prazoUrgente, setPrazoUrgente] = useState(false);
+    <!-- Fundo com efeito de grelha sutil -->
+    <div class="absolute inset-0 bg-[linear-gradient(to_right,#141414_1px,transparent_1px),linear-gradient(to_bottom,#141414_1px,transparent_1px)] bg-[size:6rem_6rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,#000_60%,transparent_100%)] opacity-40 pointer-events-none -z-10"></div>
 
-  // Novos Preços Arredondados
-  const precos = {
-    landingPage: 140,
-    cardapio: 90,
-    imagens: 30,
-    videos: 50,
-  };
-
-  // Seu número de WhatsApp configurado
-  const whatsappNumber = "5511964482658";
-
-  // Estado do formulário de contato simplificado
-  const [nome, setNome] = useState('');
-  const [mensagem, setMensagem] = useState('');
-
-  const toggleService = (service) => {
-    setSelectedServices(prev => ({
-      ...prev,
-      [service]: !prev[service]
-    }));
-  };
-
-  const calcularTotal = () => {
-    let total = 0;
-    if (selectedServices.landingPage) total += precos.landingPage;
-    if (selectedServices.cardapio) total += precos.cardapio;
-    if (selectedServices.imagens) total += precos.imagens;
-    if (selectedServices.videos) total += precos.videos;
-    
-    if (prazoUrgente && total > 0) {
-      total += 40; // Taxa de urgência justa e arredondada
-    }
-    return total;
-  };
-
-  const enviarWhatsApp = (origem) => {
-    let texto = "";
-    if (origem === 'simulador') {
-      const ativos = Object.keys(selectedServices)
-        .filter(k => selectedServices[k])
-        .map(k => k === 'landingPage' ? 'Landing Page' : k === 'cardapio' ? 'Cardápio Digital' : k === 'imagens' ? 'Imagens' : 'Vídeos')
-        .join(', ');
-      texto = `Olá! Montei meu pacote no simulador do seu site:\n\n*Serviços:* ${ativos || 'Nenhum'}\n*Entrega Expressa:* ${prazoUgyente ? 'Sim' : 'Não'}\n*Valor Total:* R$ ${calcularTotal()}\n\nQuero encomendar esses serviços com você!`;
-    } else {
-      texto = `Olá! Meu nome é ${nome || 'cliente'}. Gostaria de fechar um serviço de criação de site/mídias.\n\n*Minha mensagem:* ${mensagem || 'Quero saber mais sobre os serviços.'}`;
-    }
-    
-    const url = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(texto)}`;
-    window.open(url, '_blank');
-  };
-
-  return (
-    <div className="min-h-screen bg-black text-neutral-200 font-sans selection:bg-white selection:text-black antialiased relative overflow-hidden">
-      
-      {/* Background Gradients & Grid Sutil */}
-      <div className="absolute top-0 left-0 right-0 h-[600px] bg-gradient-to-b from-neutral-950 via-transparent to-transparent pointer-events-none -z-10" />
-      <div className="absolute inset-0 bg-[linear-gradient(to_right,#141414_1px,transparent_1px),linear-gradient(to_bottom,#141414_1px,transparent_1px)] bg-[size:6rem_6rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_40%,#000_60%,transparent_100%)] opacity-40 pointer-events-none -z-10" />
-
-      {/* HEADER / NAVIGATION */}
-      <header className="sticky top-0 z-50 backdrop-blur-xl bg-black/60 border-b border-neutral-900/60">
-        <div className="max-w-6xl mx-auto px-6 py-5 flex items-center justify-between">
-          <a href="#" className="flex items-center space-x-3 group">
-            <div className="w-8 h-8 bg-white flex items-center justify-center rounded-xs transition-all duration-300 group-hover:scale-105">
-              <span className="text-black font-mono font-bold text-lg">W</span>
-            </div>
-            <div className="flex flex-col">
-              <span className="font-mono text-xs tracking-[0.25em] font-bold text-white">WEBCRAFT</span>
-              <span className="text-[9px] text-neutral-500 font-mono tracking-widest uppercase">Serviços Digitais</span>
-            </div>
-          </a>
-
-          {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8 text-xs uppercase tracking-[0.15em] font-medium text-neutral-400">
-            <a href="#projetos" className="hover:text-white transition-colors">Portfólio</a>
-            <a href="#servicos" className="hover:text-white transition-colors">Serviços</a>
-            <a href="#simulador" className="hover:text-white transition-colors">Simulador</a>
-            <a href="#sobre" className="hover:text-white transition-colors">Diferenciais</a>
-          </nav>
-
-          <div className="hidden md:block">
-            <a 
-              href="#simulador" 
-              className="border border-neutral-800 text-neutral-300 hover:text-black hover:bg-white hover:border-white px-5 py-2.5 text-xs font-mono tracking-widest uppercase transition-all duration-300 inline-flex items-center gap-2 rounded-xs"
-            >
-              Simular Projeto <ArrowUpRight size={14} />
+    <!-- CABEÇALHO -->
+    <header class="sticky top-0 z-50 backdrop-blur-xl bg-black/60 border-b border-neutral-900/60">
+        <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+            <a href="#" class="flex items-center space-x-3 group">
+                <div class="w-8 h-8 bg-white flex items-center justify-center rounded-xs transition-all duration-300 group-hover:scale-105">
+                    <span class="text-black font-mono font-bold text-lg">W</span>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-mono text-xs tracking-[0.25em] font-bold text-white">WEBCRAFT</span>
+                    <span class="text-[9px] text-neutral-500 font-mono tracking-widest uppercase">Serviços Digitais</span>
+                </div>
             </a>
-          </div>
 
-          {/* Mobile Menu Button */}
-          <button 
-            className="md:hidden text-white hover:text-neutral-400 transition-colors focus:outline-none"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
+            <!-- Navegação Desktop -->
+            <nav class="hidden md:flex items-center space-x-8 text-xs uppercase tracking-[0.15em] font-medium text-neutral-400">
+                <a href="#portfolio" class="hover:text-white transition-colors">Portfólio</a>
+                <a href="#servicos" class="hover:text-white transition-colors">Serviços</a>
+                <a href="#simulador" class="hover:text-white transition-colors">Simulador</a>
+                <a href="#sobre" class="hover:text-white transition-colors">Diferenciais</a>
+            </nav>
+
+            <div class="hidden md:block">
+                <a href="#simulador" class="border border-neutral-800 text-neutral-300 hover:text-black hover:bg-white hover:border-white px-5 py-2.5 text-xs font-mono tracking-widest uppercase transition-all duration-300 inline-flex items-center gap-2 rounded-xs">
+                    Simular Projeto <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
+                </a>
+            </div>
         </div>
+    </header>
 
-        {/* Mobile Navigation Panel */}
-        {mobileMenuOpen && (
-          <div className="md:hidden bg-black border-b border-neutral-900 px-6 py-6 space-y-4 flex flex-col text-xs uppercase tracking-[0.2em] font-semibold animate-fadeIn">
-            <a href="#projetos" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors">Portfólio</a>
-            <a href="#servicos" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors">Serviços</a>
-            <a href="#simulador" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors">Simulador</a>
-            <a href="#sobre" onClick={() => setMobileMenuOpen(false)} className="hover:text-white transition-colors">Diferenciais</a>
-            <a 
-              href="#simulador"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-2.5 bg-white text-black text-xs font-mono tracking-widest"
-            >
-              Simular Projeto
-            </a>
-          </div>
-        )}
-      </header>
-
-      {/* HERO SECTION */}
-      <section className="relative min-h-[80vh] flex flex-col justify-center items-center px-6 py-16 text-center">
-        <div className="max-w-4xl mx-auto space-y-8 z-10">
-          
-          {/* Badge Promo */}
-          <div className="inline-flex items-center space-x-2 bg-neutral-900 border border-neutral-800 px-4 py-1.5 rounded-full">
-            <span className="w-1.5 h-1.5 bg-white rounded-full animate-ping" />
-            <span className="text-[10px] font-mono tracking-[0.2em] uppercase text-neutral-300">
-              VALORES PROMOCIONAIS DE ENTRADA ATIVOS
-            </span>
-          </div>
-
-          {/* Headline Comercial e Elegante */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight uppercase leading-[1.05] text-white">
-            SITES QUE ENGAJAM.<br />
-            <span className="text-neutral-500 font-light italic">DESIGN QUE FAZ VENDER.</span>
-          </h1>
-
-          <p className="text-neutral-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light tracking-wide leading-relaxed">
-            Seja bem-vindo ao meu portfólio. Crio landing pages profissionais, sistemas de cardápios interativos para WhatsApp, posts para suas mídias sociais e edito vídeos rápidos de alta retenção.
-          </p>
-
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
-            <a 
-              href="#simulador" 
-              className="w-full sm:w-auto px-8 py-3.5 bg-white text-black font-mono text-xs tracking-widest uppercase hover:bg-neutral-200 transition-all duration-300 flex items-center justify-center gap-2 font-bold rounded-xs"
-            >
-              Calcular Preço On-line <ArrowUpRight size={14} />
-            </a>
-            <a 
-              href="#projetos" 
-              className="w-full sm:w-auto px-8 py-3.5 border border-neutral-800 text-neutral-300 font-mono text-xs tracking-widest uppercase hover:bg-neutral-900/60 transition-all duration-300 flex items-center justify-center rounded-xs"
-            >
-              Ver Modelos Prontos
-            </a>
-          </div>
-
-          {/* Destaque de Benefícios rápidos */}
-          <div className="pt-10 flex flex-wrap justify-center gap-6 md:gap-12 text-[11px] text-neutral-500 font-mono">
-            <span className="flex items-center gap-1.5">⚡ Entrega Rápida</span>
-            <span className="flex items-center gap-1.5">📱 Celular e Desktop</span>
-            <span className="flex items-center gap-1.5">💬 Contato Direto</span>
-          </div>
-
-        </div>
-      </section>
-
-      {/* SEÇÃO MODELOS DE PROJETOS E CONCEITOS VISUAIS */}
-      <section id="projetos" className="py-24 border-t border-neutral-900 bg-neutral-950/20">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
-            <div>
-              <span className="text-xs uppercase tracking-widest text-neutral-500 font-mono block mb-2">✦ Projetos Disponíveis</span>
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight uppercase text-white">Demonstração das Páginas</h2>
+    <!-- HERO SECTION -->
+    <section class="relative min-h-[80vh] flex flex-col justify-center items-center px-6 py-16 text-center">
+        <div class="max-w-4xl mx-auto space-y-8 z-10">
+            <!-- Badge Promocional -->
+            <div class="inline-flex items-center space-x-2 bg-neutral-900 border border-neutral-800 px-4 py-1.5 rounded-full">
+                <span class="w-1.5 h-1.5 bg-white rounded-full animate-ping"></span>
+                <span class="text-[10px] font-mono tracking-[0.2em] uppercase text-neutral-300">Preços Promocionais Ativos</span>
             </div>
-            <p className="text-neutral-400 max-w-md text-xs sm:text-sm font-light leading-relaxed">
-              O design que entrego é limpo, moderno e focado no que você precisa. Conheça as estruturas interativas prontas para o seu negócio.
+
+            <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight uppercase leading-[1.05] text-white">
+                SITES QUE ENGAJAM.<br />
+                <span class="text-neutral-500 font-light italic">DESIGN QUE FAZ VENDER.</span>
+            </h1>
+
+            <p class="text-neutral-400 text-sm sm:text-base md:text-lg max-w-2xl mx-auto font-light tracking-wide leading-relaxed">
+                Olá! Crio landing pages profissionais, sistemas de cardápios interativos para WhatsApp, artes para redes sociais e edições de vídeos rápidos de alta retenção.
             </p>
-          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-            
-            {/* Modelo 1: Landing Page */}
-            <div className="group border border-neutral-900 bg-neutral-950/40 hover:border-neutral-700 transition-all duration-500 p-6 flex flex-col justify-between h-[480px] rounded-xs">
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-mono uppercase text-neutral-500">Modelo 01 - Site Profissional</span>
-                  <span className="text-xs font-mono px-2 py-0.5 bg-neutral-900 border border-neutral-850 text-neutral-300 rounded-sm">R$ 140</span>
-                </div>
-                <h3 className="text-xl font-bold uppercase tracking-tight text-white group-hover:text-neutral-100 transition-colors">Página de Vendas (Landing Page)</h3>
-                
-                {/* Mockup visual de navegador */}
-                <div className="border border-neutral-900 bg-black rounded-sm p-3.5 h-44 overflow-hidden relative transition-all duration-300 group-hover:border-neutral-800">
-                  <div className="flex space-x-1.5 mb-3">
-                    <div className="w-1.5 h-1.5 rounded-full bg-neutral-800" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-neutral-800" />
-                    <div className="w-1.5 h-1.5 rounded-full bg-neutral-800" />
-                  </div>
-                  <div className="space-y-3">
-                    <div className="h-3.5 bg-neutral-900 rounded-xs w-2/3 animate-pulse" />
-                    <div className="h-12 bg-neutral-950 border border-neutral-900/60 rounded-xs flex items-center justify-between px-3">
-                      <div className="w-2.5 h-2.5 bg-white rounded-full" />
-                      <div className="h-1.5 bg-neutral-800 rounded w-16" />
-                      <div className="h-3.5 bg-white rounded-xs w-10" />
-                    </div>
-                    <div className="grid grid-cols-3 gap-2">
-                      <div className="h-8 bg-neutral-900 rounded-xs" />
-                      <div className="h-8 bg-neutral-900 rounded-xs" />
-                      <div className="h-8 bg-neutral-900 rounded-xs" />
-                    </div>
-                  </div>
-                </div>
-                
-                <p className="text-neutral-400 text-xs font-light leading-relaxed">
-                  Ideal para divulgar serviços, consultórios ou produtos digitais. Conta com seções de depoimentos, botões de ação e carregamento ágil.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-neutral-900 flex items-center justify-between text-xs font-mono">
-                <span className="text-neutral-500">Desenvolvimento Incluso</span>
-                <a href="#simulador" className="text-white hover:underline flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Escolher modelo <ArrowUpRight size={14} />
+            <div class="flex flex-col sm:flex-row items-center justify-center gap-4 pt-2">
+                <a href="#simulador" class="w-full sm:w-auto px-8 py-3.5 bg-white text-black font-mono text-xs tracking-widest uppercase hover:bg-neutral-200 transition-all duration-300 flex items-center justify-center gap-2 font-bold rounded-xs">
+                    Calcular Preço On-line <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i>
                 </a>
-              </div>
-            </div>
-
-            {/* Modelo 2: Cardápio Digital */}
-            <div className="group border border-neutral-900 bg-neutral-950/40 hover:border-neutral-700 transition-all duration-500 p-6 flex flex-col justify-between h-[480px] rounded-xs">
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-mono uppercase text-neutral-500">Modelo 02 - Delivery / Cardápio</span>
-                  <span className="text-xs font-mono px-2 py-0.5 bg-neutral-900 border border-neutral-850 text-neutral-300 rounded-sm">R$ 90</span>
-                </div>
-                <h3 className="text-xl font-bold uppercase tracking-tight text-white group-hover:text-neutral-100 transition-colors">Cardápio Interativo via Whats</h3>
-                
-                {/* Mockup visual de celular */}
-                <div className="border border-neutral-900 bg-black rounded-sm p-3.5 h-44 overflow-hidden relative transition-all duration-300 group-hover:border-neutral-800 flex flex-col justify-between">
-                  <div className="flex justify-between items-center pb-2 border-b border-neutral-900">
-                    <span className="text-[8px] font-mono text-neutral-500">CARDÁPIO DIGITAL</span>
-                    <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse" />
-                  </div>
-                  <div className="space-y-2 py-1">
-                    <div className="h-7 bg-neutral-900 rounded-xs p-1.5 flex justify-between items-center">
-                      <span className="text-[8px] text-neutral-300">🍔 Hambúrguer Smash</span>
-                      <span className="text-[8px] text-neutral-400 font-mono">R$ 22,00</span>
-                    </div>
-                    <div className="h-7 bg-neutral-900 rounded-xs p-1.5 flex justify-between items-center">
-                      <span className="text-[8px] text-neutral-300">🍟 Batata Especial</span>
-                      <span className="text-[8px] text-neutral-400 font-mono">R$ 12,00</span>
-                    </div>
-                  </div>
-                  <div className="h-7 bg-emerald-950 border border-emerald-900 text-emerald-400 rounded-xs flex items-center justify-center text-[8px] font-mono font-bold uppercase">
-                    Enviar pedido (WhatsApp)
-                  </div>
-                </div>
-
-                <p className="text-neutral-400 text-xs font-light leading-relaxed">
-                  Sistema direto para hamburguerias, pizzarias e confeitarias. O cliente monta o pedido no celular e te envia a lista formatada no WhatsApp.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-neutral-900 flex items-center justify-between text-xs font-mono">
-                <span className="text-neutral-500">Integração do Pedido</span>
-                <a href="#simulador" className="text-white hover:underline flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Escolher modelo <ArrowUpRight size={14} />
+                <a href="#portfolio" class="w-full sm:w-auto px-8 py-3.5 border border-neutral-800 text-neutral-300 font-mono text-xs tracking-widest uppercase hover:bg-neutral-900/60 transition-all duration-300 flex items-center justify-center rounded-xs">
+                    Ver Modelos Prontos
                 </a>
-              </div>
             </div>
 
-            {/* Modelo 3: Mídias Sociais */}
-            <div className="group border border-neutral-900 bg-neutral-950/40 hover:border-neutral-700 transition-all duration-500 p-6 flex flex-col justify-between h-[480px] rounded-xs">
-              <div className="space-y-4">
-                <div className="flex justify-between items-center">
-                  <span className="text-[10px] font-mono uppercase text-neutral-500">Modelo 03 - Imagens & Vídeo</span>
-                  <span className="text-xs font-mono px-2 py-0.5 bg-neutral-900 border border-neutral-850 text-neutral-300 rounded-sm">R$ 30</span>
-                </div>
-                <h3 className="text-xl font-bold uppercase tracking-tight text-white group-hover:text-neutral-100 transition-colors">Criativos & Vídeos Dinâmicos</h3>
-                
-                {/* Mockup visual de postagens */}
-                <div className="border border-neutral-900 bg-black rounded-sm p-3.5 h-44 overflow-hidden relative transition-all duration-300 group-hover:border-neutral-800 flex gap-2">
-                  <div className="w-1/2 border border-neutral-800 bg-neutral-950/60 rounded-xs p-1 flex flex-col justify-between">
-                    <div className="h-16 bg-neutral-900 rounded-xs flex items-center justify-center text-[9px] text-neutral-600">Post 1:1</div>
-                    <div className="h-1 bg-neutral-800 rounded-xs w-3/4" />
-                    <div className="h-1 bg-neutral-900 rounded-xs w-1/2" />
-                  </div>
-                  <div className="w-1/2 border border-neutral-800 bg-neutral-950/60 rounded-xs p-1 flex flex-col justify-between">
-                    <div className="h-24 bg-neutral-900 rounded-xs flex items-center justify-center text-[9px] text-neutral-600">Reels 9:16</div>
-                    <div className="h-1 bg-neutral-800 rounded-xs w-full" />
-                  </div>
-                </div>
-
-                <p className="text-neutral-400 text-xs font-light leading-relaxed">
-                  Design gráfico para redes sociais e edição rápida de vídeos (com legendas, cortes dinâmicos e som ajustado) para reter e converter seguidores.
-                </p>
-              </div>
-              <div className="pt-4 border-t border-neutral-900 flex items-center justify-between text-xs font-mono">
-                <span className="text-neutral-500">Arte e Edição Digital</span>
-                <a href="#simulador" className="text-white hover:underline flex items-center gap-1 group-hover:translate-x-1 transition-transform">
-                  Escolher modelo <ArrowUpRight size={14} />
-                </a>
-              </div>
+            <div class="pt-10 flex flex-wrap justify-center gap-6 md:gap-12 text-[11px] text-neutral-500 font-mono">
+                <span class="flex items-center gap-1.5"><i data-lucide="zap" class="w-3.5 h-3.5"></i> Entrega Rápida</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Celular e Desktop</span>
+                <span class="flex items-center gap-1.5"><i data-lucide="message-square" class="w-3.5 h-3.5"></i> Contato Direto</span>
             </div>
-
-          </div>
         </div>
-      </section>
+    </section>
 
-      {/* SEÇÃO LISTA DE PREÇOS (CLARA E DIRETA) */}
-      <section id="servicos" className="py-24 border-t border-neutral-900">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="max-w-3xl mx-auto text-center mb-16 space-y-4">
-            <span className="text-xs uppercase tracking-widest text-neutral-500 font-mono block">TABELA DE SERVIÇOS</span>
-            <h2 className="text-3xl sm:text-5xl font-black tracking-tight uppercase text-white">Preços Super Baixos</h2>
-            <p className="text-neutral-400 text-xs sm:text-sm font-light">
-              Valores promocionais e arredondados para facilitar sua entrada no mundo digital. Transparência acima de tudo.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
-            
-            <div className="border border-neutral-900 bg-neutral-950/20 p-6 flex flex-col justify-between rounded-xs">
-              <div className="space-y-4">
-                <div className="text-neutral-400"><Code size={20} /></div>
-                <h4 className="font-bold text-white uppercase tracking-wider text-sm">Landing Page</h4>
-                <p className="text-neutral-400 text-xs font-light">Site institucional de alta conversão, adaptado para celulares.</p>
-              </div>
-              <div className="pt-6 mt-6 border-t border-neutral-900/40">
-                <p className="text-[10px] text-neutral-500 uppercase tracking-widest font-mono">Preço Fixo</p>
-                <p className="text-2xl font-mono font-bold text-white mt-1">R$ 140</p>
-              </div>
-            </div>
-
-            <div className="border border-neutral-900 bg-neutral-950/20 p-6 flex flex-col justify-between rounded-xs">
-              <div className="space-y-4">
-                <div className="text-neutral-400"><Smartphone size={20} /></div>
-                <h4 className="font-bold text-white uppercase tracking-wider text-sm">Cardápio Digital</h4>
-                <p className="text-neutral-400 text-xs font-light">O cardápio virtual do seu restaurante conectado ao seu Whats.</p>
-              </div>
-              <div className="pt-6 mt-6 border-t border-neutral-900/40">
-                <p className="text-[10px] text-neutral-500 uppercase tracking-widest font-mono">Preço Fixo</p>
-                <p className="text-2xl font-mono font-bold text-white mt-1">R$ 90</p>
-              </div>
-            </div>
-
-            <div className="border border-neutral-900 bg-neutral-950/20 p-6 flex flex-col justify-between rounded-xs">
-              <div className="space-y-4">
-                <div className="text-neutral-400"><ImageIcon size={20} /></div>
-                <h4 className="font-bold text-white uppercase tracking-wider text-sm">Criativo / Imagem</h4>
-                <p className="text-neutral-400 text-xs font-light">Postagem profissional ou criativo para divulgar seus anúncios.</p>
-              </div>
-              <div className="pt-6 mt-6 border-t border-neutral-900/40">
-                <p className="text-[10px] text-neutral-500 uppercase tracking-widest font-mono">Por Arte</p>
-                <p className="text-2xl font-mono font-bold text-white mt-1">R$ 30</p>
-              </div>
-            </div>
-
-            <div className="border border-neutral-900 bg-neutral-950/20 p-6 flex flex-col justify-between rounded-xs">
-              <div className="space-y-4">
-                <div className="text-neutral-400"><Video size={20} /></div>
-                <h4 className="font-bold text-white uppercase tracking-wider text-sm">Edição de Vídeo</h4>
-                <p className="text-neutral-400 text-xs font-light">Cortes e efeitos modernos para vídeos de Reels e TikTok.</p>
-              </div>
-              <div className="pt-6 mt-6 border-t border-neutral-900/40">
-                <p className="text-[10px] text-neutral-500 uppercase tracking-widest font-mono">Por Edição</p>
-                <p className="text-2xl font-mono font-bold text-white mt-1">R$ 50</p>
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* SIMULADOR DE ORÇAMENTO INTERATIVO COM DESIGN ULTRA LIMPO E BONITO */}
-      <section id="simulador" className="py-24 border-t border-neutral-900 bg-neutral-950/20">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
-            
-            {/* Texto Interativo */}
-            <div className="space-y-6">
-              <span className="text-xs uppercase tracking-widest text-neutral-500 font-mono block">✦ Orçamento Imediato</span>
-              <h2 className="text-3xl sm:text-5xl font-black tracking-tight uppercase leading-none text-white">
-                Simule seu Pedido
-              </h2>
-              <p className="text-neutral-400 text-xs sm:text-sm font-light leading-relaxed max-w-md">
-                Selecione as opções ao lado para ver o valor final de forma transparente. Os descontos de lançamento já estão aplicados e os preços são totalmente limpos.
-              </p>
-
-              <div className="space-y-4 pt-6 border-t border-neutral-900/80">
-                <div className="flex items-center gap-3">
-                  <span className="w-5 h-5 bg-neutral-900 border border-neutral-800 text-white flex items-center justify-center rounded-full">
-                    <Check size={12} />
-                  </span>
-                  <p className="text-xs text-neutral-300">Entrega rápida: finalização rápida no menor tempo possível.</p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="w-5 h-5 bg-neutral-900 border border-neutral-800 text-white flex items-center justify-center rounded-full">
-                    <Check size={12} />
-                  </span>
-                  <p className="text-xs text-neutral-300">Autonomia: você é dono integral do design e arquivos criados.</p>
-                </div>
-                <div className="flex items-center gap-3">
-                  <span className="w-5 h-5 bg-neutral-900 border border-neutral-800 text-white flex items-center justify-center rounded-full">
-                    <Check size={12} />
-                  </span>
-                  <p className="text-xs text-neutral-300">Suporte humano direto e sem burocracias pelo WhatsApp.</p>
-                </div>
-              </div>
-            </div>
-
-            {/* Calculadora Premium */}
-            <div className="bg-neutral-950 border border-neutral-900 p-8 rounded-sm shadow-2xl relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-24 h-24 bg-white/5 rounded-full blur-xl pointer-events-none" />
-              
-              <span className="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block pb-3 border-b border-neutral-900">
-                Seleção de Serviços
-              </span>
-
-              <div className="space-y-3.5 mt-6">
-                
-                {/* Landing Page */}
-                <div 
-                  onClick={() => toggleService('landingPage')}
-                  className={`p-4 border cursor-pointer flex items-center justify-between rounded-xs transition-all duration-300 ${selectedServices.landingPage ? 'border-white bg-neutral-900/40 text-white' : 'border-neutral-900 hover:border-neutral-800 text-neutral-400'}`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-4 h-4 border flex items-center justify-center rounded-xs ${selectedServices.landingPage ? 'bg-white border-white text-black' : 'border-neutral-850'}`}>
-                      {selectedServices.landingPage && <Check size={12} />}
-                    </div>
-                    <span className="text-xs font-bold uppercase tracking-wider">Landing Page</span>
-                  </div>
-                  <span className="font-mono text-xs font-bold">R$ {precos.landingPage}</span>
-                </div>
-
-                {/* Cardápio */}
-                <div 
-                  onClick={() => toggleService('cardapio')}
-                  className={`p-4 border cursor-pointer flex items-center justify-between rounded-xs transition-all duration-300 ${selectedServices.cardapio ? 'border-white bg-neutral-900/40 text-white' : 'border-neutral-900 hover:border-neutral-800 text-neutral-400'}`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-4 h-4 border flex items-center justify-center rounded-xs ${selectedServices.cardapio ? 'bg-white border-white text-black' : 'border-neutral-850'}`}>
-                      {selectedServices.cardapio && <Check size={12} />}
-                    </div>
-                    <span className="text-xs font-bold uppercase tracking-wider">Cardápio Digital</span>
-                  </div>
-                  <span className="font-mono text-xs font-bold">R$ {precos.cardapio}</span>
-                </div>
-
-                {/* Imagens */}
-                <div 
-                  onClick={() => toggleService('imagens')}
-                  className={`p-4 border cursor-pointer flex items-center justify-between rounded-xs transition-all duration-300 ${selectedServices.imagens ? 'border-white bg-neutral-900/40 text-white' : 'border-neutral-900 hover:border-neutral-800 text-neutral-400'}`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-4 h-4 border flex items-center justify-center rounded-xs ${selectedServices.imagens ? 'bg-white border-white text-black' : 'border-neutral-850'}`}>
-                      {selectedServices.imagens && <Check size={12} />}
-                    </div>
-                    <span className="text-xs font-bold uppercase tracking-wider">Criativos / Imagens</span>
-                  </div>
-                  <span className="font-mono text-xs font-bold">R$ {precos.imagens}</span>
-                </div>
-
-                {/* Videos */}
-                <div 
-                  onClick={() => toggleService('videos')}
-                  className={`p-4 border cursor-pointer flex items-center justify-between rounded-xs transition-all duration-300 ${selectedServices.videos ? 'border-white bg-neutral-900/40 text-white' : 'border-neutral-900 hover:border-neutral-800 text-neutral-400'}`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-4 h-4 border flex items-center justify-center rounded-xs ${selectedServices.videos ? 'bg-white border-white text-black' : 'border-neutral-850'}`}>
-                      {selectedServices.videos && <Check size={12} />}
-                    </div>
-                    <span className="text-xs font-bold uppercase tracking-wider">Edição de Vídeos</span>
-                  </div>
-                  <span className="font-mono text-xs font-bold">R$ {precos.videos}</span>
-                </div>
-
-                {/* Entrega Expressa */}
-                <div 
-                  onClick={() => setPrazoUrgente(!prazoUrgente)}
-                  className={`p-4 border cursor-pointer flex items-center justify-between rounded-xs transition-all duration-300 ${prazoUrgente ? 'border-white bg-neutral-900/40 text-white' : 'border-neutral-900 hover:border-neutral-800 text-neutral-400'}`}
-                >
-                  <div className="flex items-center gap-3">
-                    <div className={`w-4 h-4 border flex items-center justify-center rounded-xs ${prazoUrgente ? 'bg-white border-white text-black' : 'border-neutral-850'}`}>
-                      {prazoUrgente && <Check size={12} />}
-                    </div>
-                    <span className="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
-                      Entrega Expressa Turbo (Até 48h) <Zap size={11} className="fill-white" />
-                    </span>
-                  </div>
-                  <span className="font-mono text-xs text-neutral-400">+ R$ 40</span>
-                </div>
-
-              </div>
-
-              {/* Seção do Total */}
-              <div className="border-t border-neutral-900 pt-6 mt-6 space-y-4">
-                <div className="flex justify-between items-end">
-                  <span className="text-xs uppercase tracking-widest text-neutral-500 font-mono">VALOR ESTIMADO:</span>
-                  <div className="text-right">
-                    <span className="text-3xl font-mono font-bold text-white">R$ {calcularTotal()}</span>
-                    <span className="block text-[9px] text-emerald-500 font-mono uppercase tracking-wider mt-0.5 font-bold">Desconto 20% Aplicado</span>
-                  </div>
-                </div>
-
-                <button
-                  disabled={!Object.keys(selectedServices).some(k => selectedServices[k])}
-                  onClick={() => enviarWhatsApp('simulador')}
-                  className="w-full bg-white text-black py-4 text-xs font-mono tracking-widest uppercase hover:bg-neutral-200 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 font-bold rounded-xs shadow-lg"
-                >
-                  Confirmar Projeto via WhatsApp <ArrowUpRight size={14} />
-                </button>
-              </div>
-
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* SEÇÃO SEGURANÇA E DÚVIDAS */}
-      <section id="sobre" className="py-24 border-t border-neutral-900 bg-neutral-950/20">
-        <div className="max-w-6xl mx-auto px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            
-            <div className="p-8 border border-neutral-900 bg-neutral-950/50 space-y-4 rounded-xs">
-              <div className="w-10 h-10 border border-neutral-800 flex items-center justify-center text-white rounded-xs">
-                <Clock size={18} />
-              </div>
-              <h3 className="text-md font-bold uppercase tracking-wider text-white">Pontualidade Britânica</h3>
-              <p className="text-neutral-400 text-xs font-light leading-relaxed">
-                Comprometimento absoluto com o prazo combinado. Seus links e arquivos finais são entregues pontualmente.
-              </p>
-            </div>
-
-            <div className="p-8 border border-neutral-900 bg-neutral-950/50 space-y-4 rounded-xs">
-              <div className="w-10 h-10 border border-neutral-800 flex items-center justify-center text-white rounded-xs">
-                <Shield size={18} />
-              </div>
-              <h3 className="text-md font-bold uppercase tracking-wider text-white">Transparência</h3>
-              <p className="text-neutral-400 text-xs font-light leading-relaxed">
-                Acompanhe o desenvolvimento passo a passo diretamente no seu celular. Você só aprova quando estiver 100% satisfeito.
-              </p>
-            </div>
-
-            <div className="p-8 border border-neutral-900 bg-neutral-950/50 space-y-4 rounded-xs">
-              <div className="w-10 h-10 border border-neutral-800 flex items-center justify-center text-white rounded-xs">
-                <Layers size={18} />
-              </div>
-              <h3 className="text-md font-bold uppercase tracking-wider text-white">Independência</h3>
-              <p className="text-neutral-400 text-xs font-light leading-relaxed">
-                Nenhuma taxa oculta. O código e as artes do seu site são inteiramente seus assim que o projeto for concluído.
-              </p>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
-      {/* CONTATO DIRETO COM DESIGN ELEGANTE */}
-      <section id="contato" className="py-24 border-t border-neutral-900 bg-black">
-        <div className="max-w-4xl mx-auto px-6">
-          <div className="border border-neutral-900 bg-neutral-950 p-8 sm:p-12 space-y-10 rounded-xs">
-            
-            <div className="text-center max-w-xl mx-auto space-y-3">
-              <span className="text-xs uppercase tracking-widest text-neutral-500 font-mono block">✦ Iniciar Parceria</span>
-              <h2 className="text-3xl sm:text-4xl font-black tracking-tight text-white uppercase">Diga o que você precisa</h2>
-              <p className="text-neutral-400 text-xs sm:text-sm font-light">
-                Digite seu nome e sua mensagem. Responderei diretamente no seu celular para começarmos a planejar seu projeto.
-              </p>
-            </div>
-
-            <form onSubmit={(e) => { e.preventDefault(); enviarWhatsApp('direto'); }} className="space-y-6 max-w-lg mx-auto">
-              <div className="space-y-4">
+    <!-- PORTFÓLIO / MODELOS -->
+    <section id="portfolio" class="py-24 border-t border-neutral-900 bg-neutral-950/20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
                 <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-neutral-400 font-mono mb-2">Seu Nome:</label>
-                  <input
-                    type="text"
-                    required
-                    value={nome}
-                    onChange={(e) => setNome(e.target.value)}
-                    placeholder="Ex: Amanda Silva"
-                    className="w-full bg-black border border-neutral-900 focus:border-white rounded-xs px-4 py-3.5 text-white placeholder-neutral-800 text-xs font-mono focus:outline-none transition-colors"
-                  />
+                    <span class="text-xs uppercase tracking-widest text-neutral-500 font-mono block mb-2">✦ Estruturas de Alta Performance</span>
+                    <h2 class="text-3xl sm:text-5xl font-black tracking-tight uppercase text-white">Modelos Disponíveis</h2>
+                </div>
+                <p class="text-neutral-400 max-w-md text-xs sm:text-sm font-light leading-relaxed">
+                    Layouts limpos, velozes e focados no utilizador. Escolha a estrutura ideal para começar o seu projeto.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Modelo 1 -->
+                <div class="group border border-neutral-900 bg-neutral-950/40 hover:border-neutral-700 transition-all duration-500 p-6 flex flex-col justify-between h-[480px] rounded-xs">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                          <span class="text-[10px] font-mono uppercase text-neutral-500">Modelo 01 - Site / Landing Page</span>
+                          <span class="text-xs font-mono px-2 py-0.5 bg-neutral-900 border border-neutral-850 text-neutral-300 rounded-sm">R$ 140</span>
+                        </div>
+                        <h3 class="text-xl font-bold uppercase tracking-tight text-white">Página de Vendas (Landing Page)</h3>
+                        <div class="border border-neutral-900 bg-black rounded-sm p-3.5 h-44 overflow-hidden relative">
+                            <div class="flex space-x-1.5 mb-3">
+                                <div class="w-1.5 h-1.5 rounded-full bg-neutral-800"></div>
+                                <div class="w-1.5 h-1.5 rounded-full bg-neutral-800"></div>
+                                <div class="w-1.5 h-1.5 rounded-full bg-neutral-800"></div>
+                            </div>
+                            <div class="space-y-3">
+                                <div class="h-3.5 bg-neutral-900 rounded-xs w-2/3"></div>
+                                <div class="h-12 bg-neutral-950 border border-neutral-900/60 rounded-xs flex items-center justify-between px-3">
+                                    <div class="w-2.5 h-2.5 bg-white rounded-full"></div>
+                                    <div class="h-1.5 bg-neutral-800 rounded w-16"></div>
+                                    <div class="h-3.5 bg-white rounded-xs w-10"></div>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <div class="h-8 bg-neutral-900 rounded-xs"></div>
+                                    <div class="h-8 bg-neutral-900 rounded-xs"></div>
+                                    <div class="h-8 bg-neutral-900 rounded-xs"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <p class="text-neutral-400 text-xs font-light leading-relaxed">
+                            Ideal para destacar serviços, negócios locais ou infoprodutos. Contém tudo o que é necessário para atrair novos clientes.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-neutral-900 flex items-center justify-between text-xs font-mono">
+                        <span class="text-neutral-500">Pronto a Adaptar</span>
+                        <a href="#simulador" class="text-white hover:underline flex items-center gap-1">Escolher <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
                 </div>
 
-                <div>
-                  <label className="block text-[10px] uppercase tracking-wider text-neutral-400 font-mono mb-2">Sua Mensagem / Ideia do Projeto:</label>
-                  <textarea
-                    rows={4}
-                    required
-                    value={mensagem}
-                    onChange={(e) => setMensagem(e.target.value)}
-                    placeholder="Ex: Preciso de uma landing page para o meu delivery e de 4 criativos para postar no Instagram."
-                    className="w-full bg-black border border-neutral-900 focus:border-white rounded-xs px-4 py-3.5 text-white placeholder-neutral-800 text-xs font-mono focus:outline-none transition-colors"
-                  />
+                <!-- Modelo 2 -->
+                <div class="group border border-neutral-900 bg-neutral-950/40 hover:border-neutral-700 transition-all duration-500 p-6 flex flex-col justify-between h-[480px] rounded-xs">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                          <span class="text-[10px] font-mono uppercase text-neutral-500">Modelo 02 - Delivery / Cardápio</span>
+                          <span class="text-xs font-mono px-2 py-0.5 bg-neutral-900 border border-neutral-850 text-neutral-300 rounded-sm">R$ 90</span>
+                        </div>
+                        <h3 class="text-xl font-bold uppercase tracking-tight text-white">Cardápio Digital no WhatsApp</h3>
+                        <div class="border border-neutral-900 bg-black rounded-sm p-3.5 h-44 overflow-hidden relative flex flex-col justify-between">
+                            <div class="flex justify-between items-center pb-2 border-b border-neutral-900">
+                                <span class="text-[8px] font-mono text-neutral-500">MENU ONLINE</span>
+                                <div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+                            </div>
+                            <div class="space-y-1.5 py-1">
+                                <div class="h-6 bg-neutral-900 rounded-xs p-1 flex justify-between items-center">
+                                    <span class="text-[8px] text-neutral-300">🍔 Hamburguer Smash</span>
+                                    <span class="text-[8px] text-neutral-400">R$ 22,00</span>
+                                </div>
+                                <div class="h-6 bg-neutral-900 rounded-xs p-1 flex justify-between items-center">
+                                    <span class="text-[8px] text-neutral-300">🍟 Batata Frita</span>
+                                    <span class="text-[8px] text-neutral-400">R$ 12,00</span>
+                                </div>
+                            </div>
+                            <div class="h-6 bg-emerald-950 border border-emerald-900 text-emerald-400 rounded-xs flex items-center justify-center text-[8px] font-mono font-bold">
+                                ENVIAR PEDIDO POR WHATSAPP
+                            </div>
+                        </div>
+                        <p class="text-neutral-400 text-xs font-light leading-relaxed">
+                            O cliente seleciona os produtos diretamente no telemóvel e envia a lista do pedido formatada para o teu WhatsApp.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-neutral-900 flex items-center justify-between text-xs font-mono">
+                        <span class="text-neutral-500">Integração Rápida</span>
+                        <a href="#simulador" class="text-white hover:underline flex items-center gap-1">Escolher <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
                 </div>
-              </div>
 
-              <button
-                type="submit"
-                className="w-full bg-white text-black py-4 text-xs font-mono tracking-widest uppercase hover:bg-neutral-200 transition-all duration-300 flex items-center justify-center gap-2 font-bold rounded-xs shadow-md"
-              >
-                Chamar no WhatsApp <Send size={14} />
-              </button>
-            </form>
-
-          </div>
-        </div>
-      </section>
-
-      {/* FOOTER */}
-      <footer className="border-t border-neutral-900 py-16 bg-black text-neutral-600">
-        <div className="max-w-6xl mx-auto px-6 space-y-8">
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-neutral-900/60">
-            <div className="flex items-center space-x-3">
-              <div className="w-8 h-8 bg-white flex items-center justify-center rounded-xs">
-                <span className="text-black font-mono font-bold text-sm">W</span>
-              </div>
-              <span className="font-mono text-xs tracking-wider uppercase text-white">WEBCRAFT</span>
+                <!-- Modelo 3 -->
+                <div class="group border border-neutral-900 bg-neutral-950/40 hover:border-neutral-700 transition-all duration-500 p-6 flex flex-col justify-between h-[480px] rounded-xs">
+                    <div class="space-y-4">
+                        <div class="flex justify-between items-center">
+                          <span class="text-[10px] font-mono uppercase text-neutral-500">Modelo 03 - Design & Vídeo</span>
+                          <span class="text-xs font-mono px-2 py-0.5 bg-neutral-900 border border-neutral-850 text-neutral-300 rounded-sm">R$ 30</span>
+                        </div>
+                        <h3 class="text-xl font-bold uppercase tracking-tight text-white">Criativos & Vídeos Curtos</h3>
+                        <div class="border border-neutral-900 bg-black rounded-sm p-3.5 h-44 overflow-hidden relative flex gap-2">
+                            <div class="w-1/2 border border-neutral-800 bg-neutral-950/60 rounded-xs p-1 flex flex-col justify-between">
+                                <div class="h-16 bg-neutral-900 rounded-xs flex items-center justify-center text-[9px] text-neutral-600">Post 1:1</div>
+                                <div class="h-1 bg-neutral-800 rounded-xs w-3/4"></div>
+                            </div>
+                            <div class="w-1/2 border border-neutral-800 bg-neutral-950/60 rounded-xs p-1 flex flex-col justify-between">
+                                <div class="h-24 bg-neutral-900 rounded-xs flex items-center justify-center text-[9px] text-neutral-600">Reels 9:16</div>
+                                <div class="h-1 bg-neutral-800 rounded-xs w-full"></div>
+                            </div>
+                        </div>
+                        <p class="text-neutral-400 text-xs font-light leading-relaxed">
+                            Artes profissionais para anúncios ou posts, além de edição dinâmica de vídeos para plataformas como TikTok e Instagram Reels.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-neutral-900 flex items-center justify-between text-xs font-mono">
+                        <span class="text-neutral-500">Sob Demanda</span>
+                        <a href="#simulador" class="text-white hover:underline flex items-center gap-1">Escolher <i data-lucide="arrow-up-right" class="w-3.5 h-3.5"></i></a>
+                    </div>
+                </div>
             </div>
-            <p className="text-[10px] uppercase tracking-widest text-neutral-500 font-mono">
-              ⚡ Focado em design responsivo e alta performance
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] tracking-wider uppercase font-mono">
-            <p>© 2026 Webcraft. Todos os direitos reservados.</p>
-            <div className="flex space-x-6 text-neutral-500">
-              <a href="#projetos" className="hover:text-white transition-colors">Portfólio</a>
-              <a href="#servicos" className="hover:text-white transition-colors">Preços</a>
-              <a href="#simulador" className="hover:text-white transition-colors">Simulador</a>
-            </div>
-          </div>
         </div>
-      </footer>
+    </section>
 
-    </div>
-  );
-}
+    <!-- TABELA DE PREÇOS -->
+    <section id="servicos" class="py-24 border-t border-neutral-900">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="max-w-3xl mx-auto text-center mb-16 space-y-4">
+                <span class="text-xs uppercase tracking-widest text-neutral-500 font-mono block">TABELA DE SERVIÇOS</span>
+                <h2 class="text-3xl sm:text-5xl font-black tracking-tight uppercase text-white">Valores de Lançamento</h2>
+                <p class="text-neutral-400 text-xs sm:text-sm font-light">
+                    Preços muito baixos e sem taxas ocultas para impulsionar a tua presença na internet.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="border border-neutral-900 bg-neutral-950/20 p-6 flex flex-col justify-between rounded-xs">
+                    <div class="space-y-4">
+                        <div class="text-neutral-400"><i data-lucide="code" class="w-5 h-5"></i></div>
+                        <h4 class="font-bold text-white uppercase tracking-wider text-sm">Landing Page</h4>
+                        <p class="text-neutral-400 text-xs font-light">Site moderno e otimizado para telemóveis.</p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-neutral-900/40">
+                        <p class="text-[10px] text-neutral-500 uppercase tracking-widest font-mono">Preço Fixo</p>
+                        <p class="text-2xl font-mono font-bold text-white mt-1">R$ 140</p>
+                    </div>
+                </div>
+
+                <div class="border border-neutral-900 bg-neutral-950/20 p-6 flex flex-col justify-between rounded-xs">
+                    <div class="space-y-4">
+                        <div class="text-neutral-400"><i data-lucide="smartphone" class="w-5 h-5"></i></div>
+                        <h4 class="font-bold text-white uppercase tracking-wider text-sm">Cardápio Digital</h4>
+                        <p class="text-neutral-400 text-xs font-light">Menu integrado direto ao WhatsApp.</p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-neutral-900/40">
+                        <p class="text-[10px] text-neutral-500 uppercase tracking-widest font-mono">Preço Fixo</p>
+                        <p class="text-2xl font-mono font-bold text-white mt-1">R$ 90</p>
+                    </div>
+                </div>
+
+                <div class="border border-neutral-900 bg-neutral-950/20 p-6 flex flex-col justify-between rounded-xs">
+                    <div class="space-y-4">
+                        <div class="text-neutral-400"><i data-lucide="image" class="w-5 h-5"></i></div>
+                        <h4 class="font-bold text-white uppercase tracking-wider text-sm">Imagens</h4>
+                        <p class="text-neutral-400 text-xs font-light">Criativos e banners de alta qualidade visual.</p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-neutral-900/40">
+                        <p class="text-[10px] text-neutral-500 uppercase tracking-widest font-mono">Por Arte</p>
+                        <p class="text-2xl font-mono font-bold text-white mt-1">R$ 30</p>
+                    </div>
+                </div>
+
+                <div class="border border-neutral-900 bg-neutral-950/20 p-6 flex flex-col justify-between rounded-xs">
+                    <div class="space-y-4">
+                        <div class="text-neutral-400"><i data-lucide="video" class="w-5 h-5"></i></div>
+                        <h4 class="font-bold text-white uppercase tracking-wider text-sm">Edição de Vídeo</h4>
+                        <p class="text-neutral-400 text-xs font-light">Cortes rápidos de alta retenção para Reels/TikTok.</p>
+                    </div>
+                    <div class="pt-6 mt-6 border-t border-neutral-900/40">
+                        <p class="text-[10px] text-neutral-500 uppercase tracking-widest font-mono">Por Edição</p>
+                        <p class="text-2xl font-mono font-bold text-white mt-1">R$ 50</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SIMULADOR DINÂMICO -->
+    <section id="simulador" class="py-24 border-t border-neutral-900 bg-neutral-950/20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                
+                <div class="space-y-6">
+                    <span class="text-xs uppercase tracking-widest text-neutral-500 font-mono block">✦ Orçamento Fácil</span>
+                    <h2 class="text-3xl sm:text-5xl font-black tracking-tight uppercase leading-none text-white">Simula o Teu Pedido</h2>
+                    <p class="text-neutral-400 text-xs sm:text-sm font-light leading-relaxed max-w-md">
+                        Seleciona as opções ao lado para veres o valor final atualizado instantaneamente. Preços transparentes sem surpresas.
+                    </p>
+
+                    <div class="space-y-4 pt-6 border-t border-neutral-900/80">
+                        <div class="flex items-center gap-3">
+                            <span class="w-5 h-5 bg-neutral-900 border border-neutral-800 text-white flex items-center justify-center rounded-full"><i data-lucide="check" class="w-3 h-3"></i></span>
+                            <p class="text-xs text-neutral-300">Entrega rápida no menor tempo possível.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-5 h-5 bg-neutral-900 border border-neutral-800 text-white flex items-center justify-center rounded-full"><i data-lucide="check" class="w-3 h-3"></i></span>
+                            <p class="text-xs text-neutral-300">És o proprietário absoluto de todo o código/design criado.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <span class="w-5 h-5 bg-neutral-900 border border-neutral-800 text-white flex items-center justify-center rounded-full"><i data-lucide="check" class="w-3 h-3"></i></span>
+                            <p class="text-xs text-neutral-300">Suporte humanizado direto via WhatsApp para tirar dúvidas.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Calculadora de Preços Inteligente em Javascript Puro -->
+                <div class="bg-neutral-950 border border-neutral-900 p-8 rounded-sm shadow-2xl relative">
+                    <span class="text-[10px] font-mono uppercase tracking-wider text-neutral-500 block pb-3 border-b border-neutral-900">Seleção de Serviços</span>
+                    
+                    <div class="space-y-3.5 mt-6">
+                        <!-- Landing Page -->
+                        <div onclick="toggleCalculadora('landingPage', 140)" id="btn-landingPage" class="p-4 border border-neutral-900 hover:border-neutral-800 text-neutral-400 cursor-pointer flex items-center justify-between rounded-xs transition-all duration-300">
+                            <div class="flex items-center gap-3">
+                                <div id="check-landingPage" class="w-4 h-4 border border-neutral-800 flex items-center justify-center text-black"></div>
+                                <span class="text-xs font-bold uppercase tracking-wider">Landing Page</span>
+                            </div>
+                            <span class="font-mono text-xs font-bold">R$ 140</span>
+                        </div>
+
+                        <!-- Cardápio -->
+                        <div onclick="toggleCalculadora('cardapio', 90)" id="btn-cardapio" class="p-4 border border-neutral-900 hover:border-neutral-800 text-neutral-400 cursor-pointer flex items-center justify-between rounded-xs transition-all duration-300">
+                            <div class="flex items-center gap-3">
+                                <div id="check-cardapio" class="w-4 h-4 border border-neutral-800 flex items-center justify-center text-black"></div>
+                                <span class="text-xs font-bold uppercase tracking-wider">Cardápio Digital</span>
+                            </div>
+                            <span class="font-mono text-xs font-bold">R$ 90</span>
+                        </div>
+
+                        <!-- Imagens -->
+                        <div onclick="toggleCalculadora('imagens', 30)" id="btn-imagens" class="p-4 border border-neutral-900 hover:border-neutral-800 text-neutral-400 cursor-pointer flex items-center justify-between rounded-xs transition-all duration-300">
+                            <div class="flex items-center gap-3">
+                                <div id="check-imagens" class="w-4 h-4 border border-neutral-800 flex items-center justify-center text-black"></div>
+                                <span class="text-xs font-bold uppercase tracking-wider">Criativos / Imagens</span>
+                            </div>
+                            <span class="font-mono text-xs font-bold">R$ 30</span>
+                        </div>
+
+                        <!-- Vídeos -->
+                        <div onclick="toggleCalculadora('videos', 50)" id="btn-videos" class="p-4 border border-neutral-900 hover:border-neutral-800 text-neutral-400 cursor-pointer flex items-center justify-between rounded-xs transition-all duration-300">
+                            <div class="flex items-center gap-3">
+                                <div id="check-videos" class="w-4 h-4 border border-neutral-800 flex items-center justify-center text-black"></div>
+                                <span class="text-xs font-bold uppercase tracking-wider">Edição de Vídeos</span>
+                            </div>
+                            <span class="font-mono text-xs font-bold">R$ 50</span>
+                        </div>
+
+                        <!-- Entrega Expressa -->
+                        <div onclick="toggleCalculadora('urgente', 40)" id="btn-urgente" class="p-4 border border-neutral-900 hover:border-neutral-800 text-neutral-400 cursor-pointer flex items-center justify-between rounded-xs transition-all duration-300">
+                            <div class="flex items-center gap-3">
+                                <div id="check-urgente" class="w-4 h-4 border border-neutral-800 flex items-center justify-center text-black"></div>
+                                <span class="text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">Entrega Turbo (Até 48h) <i data-lucide="zap" class="w-3 h-3 text-white fill-white"></i></span>
+                            </div>
+                            <span class="font-mono text-xs text-neutral-400">+ R$ 40</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-neutral-900 pt-6 mt-6 space-y-4">
+                        <div class="flex justify-between items-end">
+                            <span class="text-xs uppercase tracking-widest text-neutral-500 font-mono">VALOR ESTIMADO:</span>
+                            <div class="text-right">
+                                <span id="total-price" class="text-3xl font-mono font-bold text-white">R$ 0</span>
+                                <span class="block text-[9px] text-emerald-500 font-mono uppercase tracking-wider mt-0.5 font-bold">Desconto de Lançamento</span>
+                            </div>
+                        </div>
+
+                        <button onclick="enviarPropostaWhats()" id="btn-enviar-whats" disabled class="w-full bg-white text-black py-4 text-xs font-mono tracking-widest uppercase hover:bg-neutral-200 transition-all duration-300 disabled:opacity-40 disabled:cursor-not-allowed flex items-center justify-center gap-2 font-bold rounded-xs shadow-lg">
+                            Enviar Pedido via WhatsApp <i data-lucide="arrow-up-right" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTATO DIRETO -->
+    <section id="contato" class="py-24 border-t border-neutral-900 bg-black">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="border border-neutral-900 bg-neutral-950 p-8 sm:p-12 space-y-10 rounded-xs">
+                <div class="text-center max-w-xl mx-auto space-y-3">
+                    <span class="text-xs uppercase tracking-widest text-neutral-500 font-mono block">✦ Iniciar Parceria</span>
+                    <h2 class="text-3xl sm:text-4xl font-black tracking-tight text-white uppercase">Diga o que você precisa</h2>
+                    <p class="text-neutral-400 text-xs sm:text-sm font-light">
+                        Escreve o teu nome e a tua ideia abaixo. Vou responder diretamente no teu telemóvel para começarmos a criar!
+                    </p>
+                </div>
+
+                <form onsubmit="enviarMensagemDireta(event)" class="space-y-6 max-w-lg mx-auto">
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-neutral-400 font-mono mb-2">Teu Nome:</label>
+                            <input id="form-nome" type="text" required placeholder="Ex: Amanda Silva" class="w-full bg-black border border-neutral-900 focus:border-white rounded-xs px-4 py-3.5 text-white placeholder-neutral-800 text-xs font-mono focus:outline-none transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-[10px] uppercase tracking-wider text-neutral-400 font-mono mb-2">Mensagem do Projeto:</label>
+                            <textarea id="form-mensagem" rows="4" required placeholder="Ex: Olá! Preciso de uma Landing Page rápida e de criativos para o Instagram." class="w-full bg-black border border-neutral-900 focus:border-white rounded-xs px-4 py-3.5 text-white placeholder-neutral-800 text-xs font-mono focus:outline-none transition-colors"></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="w-full bg-white text-black py-4 text-xs font-mono tracking-widest uppercase hover:bg-neutral-200 transition-all duration-300 flex items-center justify-center gap-2 font-bold rounded-xs shadow-md">
+                        Chamar no WhatsApp <i data-lucide="send" class="w-3.5 h-3.5"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="border-t border-neutral-900 py-16 bg-black text-neutral-600">
+        <div class="max-w-6xl mx-auto px-6 space-y-8">
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-6 pb-8 border-b border-zinc-900/60">
+                <div class="flex items-center space-x-3">
+                    <div class="w-8 h-8 bg-white flex items-center justify-center rounded-xs">
+                        <span class="text-black font-mono font-bold text-sm">W</span>
+                    </div>
+                    <span class="font-mono text-xs tracking-wider uppercase text-white">WEBCRAFT</span>
+                </div>
+                <p class="text-[10px] uppercase tracking-widest text-neutral-500 font-mono">
+                    ⚡ Design responsivo e alto desempenho
+                </p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] tracking-wider uppercase font-mono">
+                <p>© 2026 Webcraft. Todos os direitos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DO SIMULADOR (JAVASCRIPT) -->
+    <script>
+        // Inicializar os ícones do Lucide
+        lucide.createIcons();
+
+        // Estado das seleções
+        const estado = {
+            landingPage: false,
+            cardapio: false,
+            imagens: false,
+            videos: false,
+            urgente: false
+        };
+
+        const precos = {
+            landingPage: 140,
+            cardapio: 90,
+            imagens: 30,
+            videos: 50,
+            urgente: 40
+        };
+
+        const whatsappNumber = "5511964482658";
+
+        function toggleCalculadora(servico, valor) {
+            estado[servico] = !estado[servico];
+            
+            const btn = document.getElementById(`btn-${servico}`);
+            const check = document.getElementById(`check-${servico}`);
+            
+            if (estado[servico]) {
+                btn.classList.remove('border-neutral-900', 'text-neutral-400');
+                btn.classList.add('border-white', 'bg-neutral-900/40', 'text-white');
+                check.classList.add('bg-white', 'border-white');
+                check.innerHTML = `<i data-lucide="check" class="w-3 h-3 text-black"></i>`;
+            } else {
+                btn.classList.remove('border-white', 'bg-neutral-900/40', 'text-white');
+                btn.classList.add('border-neutral-900', 'text-neutral-400');
+                check.classList.remove('bg-white', 'border-white');
+                check.innerHTML = '';
+            }
+            
+            lucide.createIcons();
+            atualizarPrecoTotal();
+        }
+
+        function atualizarPrecoTotal() {
+            let total = 0;
+            let possuiServicoPrincipal = false;
+
+            if (estado.landingPage) { total += precos.landingPage; possuiServicoPrincipal = true; }
+            if (estado.cardapio) { total += precos.cardapio; possuiServicoPrincipal = true; }
+            if (estado.imagens) { total += precos.imagens; possuiServicoPrincipal = true; }
+            if (estado.videos) { total += precos.videos; possuiServicoPrincipal = true; }
+
+            // Só adiciona urgência se tiver pelo menos um serviço contratado
+            if (estado.urgente && possuiServicoPrincipal) {
+                total += precos.urgente;
+            }
+
+            document.getElementById('total-price').innerText = `R$ ${total}`;
+            
+            const btnEnviar = document.getElementById('btn-enviar-whats');
+            if (possuiServicoPrincipal) {
+                btnEnviar.removeAttribute('disabled');
+            } else {
+                btnEnviar.setAttribute('disabled', 'true');
+            }
+        }
+
+        function enviarPropostaWhats() {
+            const servicosSelecionados = [];
+            if (estado.landingPage) servicosSelecionados.push("Landing Page (R$ 140)");
+            if (estado.cardapio) servicosSelecionados.push("Cardápio Digital (R$ 90)");
+            if (estado.imagens) servicosSelecionados.push("Criativos/Imagens (R$ 30)");
+            if (estado.videos) servicosSelecionados.push("Edição de Vídeo (R$ 50)");
+
+            let total = 0;
+            if (estado.landingPage) total += precos.landingPage;
+            if (estado.cardapio) total += precos.cardapio;
+            if (estado.imagens) total += precos.imagens;
+            if (estado.videos) total += precos.videos;
+            
+            if (estado.urgente) {
+                servicosSelecionados.push("Entrega Turbo (R$ 40)");
+                total += precos.urgente;
+            }
+
+            const mensagem = `Olá! Montei o meu projeto no simulador do site:\n\n*Serviços Escolhidos:*\n- ${servicosSelecionados.join('\n- ')}\n\n*Valor Total Estimado:* R$ ${total}\n\nQuero fechar estes serviços!`;
+            const url = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(mensagem)}`;
+            window.open(url, '_blank');
+        }
+
+        function enviarMensagemDireta(event) {
+            event.preventDefault();
+            const nome = document.getElementById('form-nome').value;
+            const msg = document.getElementById('form-mensagem').value;
+
+            const textoCompleto = `Olá! O meu nome é ${nome}.\n\n*Ideia do meu projeto:*\n${msg}`;
+            const url = `https://api.whatsapp.com/send?phone=${whatsappNumber}&text=${encodeURIComponent(textoCompleto)}`;
+            window.open(url, '_blank');
+        }
+    </script>
+</body>
+</html>
